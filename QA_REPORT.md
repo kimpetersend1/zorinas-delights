@@ -1,3 +1,12 @@
+## Share a Delight — 2026-11-27
+
+- Baseline: 36/36 existing automated tests passed on the latest complete Marquee ZIP. After changes, 42/42 tests passed (six new tests); new and edited JavaScript files passed syntax checks.
+- Verified ten generated static detail pages equal the current source-data renderer and have unique product URLs, individual OG image references, correct product assets and preselected enquiry links. All ten JPEGs decoded at 1200 × 630. WhatsApp share URLs have no preset recipient; unknown doughnut pricing remains explicitly unconfirmed.
+- Ran the real postbuild script against temporary fixture files to verify eleven absolute sitemap locations, canonical and social image URLs, robots.txt sitemap reference, no branding route in sitemap, and unchanged form markup. This is a postbuild test, not a Vite production bundle.
+- Offline Chromium loaded actual HTML, CSS and ES modules using data URLs, with mocked origin/query/session storage and inlined images; remote fonts omitted. At 320, 375, 768 and 1440px, checked roti product page, product image, variant list, enquiry link, clipboard success/failure, manual link selection, Escape dismissal, WhatsApp link and horizontal fit. Full homepage checks at 375 and 1440px verified ten cards and share controls, product filters, legacy shared-card highlight, preselected roti enquiry and three garlic/dhanya packs = R300, no script errors or horizontal overflow. The browser clipboard and share URLs were tested without sending a live message. Native share support depends on the device/browser and was not exercised on a physical mobile device.
+- Existing 3.9s loader regression suite passes, including new shared-link skip test. Original loader CSS, testimonials JS/CSS and Netlify order utilities are unchanged. No live Netlify submission performed.
+- `npm ci` failed with `EAI_AGAIN` for registry.npmjs.org (Vite 7.3.8); local Chromium HTTP navigation was blocked by administrator policy. Real Vite dev server/production build, live routing, crawler previews and post-deployment Netlify form registration/delivery still require verification. No deployment performed.
+
 ## Pre-fried roti range addition — 2026-11-23
 
 - Added a tenth product range in a separate **Pre-fried rotis** filter group. It is intentionally not classified as frozen because the supplied flyer only says pre-fried.

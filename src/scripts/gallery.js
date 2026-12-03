@@ -1,3 +1,4 @@
+import { productPath } from './sharing.js';
 import { categories, availableProducts, products, formatPrice, getVariants, minPrice, packDescription } from '../data/products.js';
 
 const gallery = document.querySelector('#product-gallery');
@@ -14,6 +15,7 @@ function element(tag, className, content) {
 
 function cardFor(product, index) {
   const card = element('article', `product-card reveal product-card--${product.category}`);
+  card.id = `product-${product.id}`;
   card.dataset.category = product.category;
   card.style.setProperty('--reveal-delay', `${(index % 3) * 65}ms`);
   const media = element('div', 'product-card__media');
@@ -32,7 +34,11 @@ function cardFor(product, index) {
 
   const body = element('div', 'product-card__body');
   body.append(element('span', 'product-card__kicker', product.kicker));
-  body.append(element('h3', 'product-card__name', product.name));
+  const heading = element('h3', 'product-card__name');
+  const productLink = element('a', '', product.name);
+  productLink.href = productPath(product);
+  heading.append(productLink);
+  body.append(heading);
   body.append(element('p', 'product-card__description', product.description));
 
   if (product.variants?.length) {
@@ -56,7 +62,13 @@ function cardFor(product, index) {
   button.dataset.product = product.id;
   button.setAttribute('aria-label', `Enquire about ${product.name}`);
   bottom.append(price, button);
-  body.append(bottom, element('small', 'product-card__disclaimer', product.imageNote));
+  const tools = element('div', 'product-card__share-row');
+  const detailsLink = element('a', 'product-card__details-link', 'View product ↗');
+  detailsLink.href = productPath(product);
+  const share = element('div', 'product-card__share-slot');
+  share.dataset.shareProduct = product.id;
+  tools.append(detailsLink, share);
+  body.append(bottom, tools, element('small', 'product-card__disclaimer', product.imageNote));
   card.append(media, body);
   return card;
 }

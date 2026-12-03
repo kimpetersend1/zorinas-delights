@@ -1,3 +1,11 @@
+## 2026-11-27 — Share a Delight (enhanced)
+
+- Added unique static pages for all ten existing product ranges and native/WhatsApp/copy sharing controls.
+- Added ten product-specific 1200 × 630 OG JPEGs with existing photography and logo, and absolute social metadata generation for production.
+- Expanded sitemap to eleven public routes; branding remains excluded. No new npm dependencies.
+- Added preselected enquiry and highlighted catalogue deep links, skipping the intro only on product-linked homepage visits; dedicated product pages omit the loader.
+- Kept Netlify form markup, submission code, all catalogue data, testimonials and loader assets unchanged.
+
 ## 2026-11-23 — Pre-fried roti range added
 
 - Added **Pre-Fried Rotis** as a separate catalogue category and filter; the flyer does not say these are frozen, so they are not grouped with frozen savouries.

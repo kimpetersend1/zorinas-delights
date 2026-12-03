@@ -24,6 +24,8 @@
       (() => {
         const root = document.documentElement;
         const key = 'zorinas.signature-reveal.v3'; // Play the 50%-slower intro once after this update, then skip on refresh.
+        // Shared product links go straight to the catalogue or enquiry form.
+        if (window.location && new URLSearchParams(window.location.search).get('product')) return;
         const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         try {
           if (motion.matches || sessionStorage.getItem(key)) return;
@@ -69,6 +71,7 @@
     <link rel="stylesheet" href="/src/styles/components.css" />
     <link rel="stylesheet" href="/src/styles/responsive.css" />
     <link rel="stylesheet" href="/src/styles/testimonials.css" />
+    <link rel="stylesheet" href="/src/styles/sharing.css" />
     <title>Zorina's Delights — A Little Joy, Made to Share</title>
     <script type="module" src="/src/main.js"></script>
   </head>

@@ -1,0 +1,17 @@
+/* Share a Delight — scoped to product controls and shared product arrival. */
+.product-card__share-row { display:flex; align-items:flex-start; flex-wrap:wrap; gap:8px 14px; margin-top:13px; }
+.product-card__details-link { display:inline-flex; align-items:center; min-height:44px; font-size:11px; font-weight:700; color:var(--cocoa); text-decoration:underline; text-underline-offset:4px; }
+.product-card__share-slot { flex:1 1 135px; min-width:0; }
+.product-share { color:var(--cocoa); font-size:12px; }
+.product-share summary { cursor:pointer; min-height:44px; display:flex; align-items:center; justify-content:center; gap:6px; padding:9px 12px; border:1px solid #cdbba8; font-weight:700; list-style:none; transition:background .2s; }
+.product-share summary::-webkit-details-marker { display:none; }
+.product-share summary:hover,.product-share[open] summary { background:#efe2d1; }
+.product-share__panel { display:grid; gap:4px; margin-top:7px; padding:8px; border:1px solid var(--line); background:var(--cream); animation:share-appear .2s ease-out both; }
+.product-share__panel button,.product-share__panel a { display:flex; align-items:center; text-align:left; color:var(--cocoa); background:transparent; border:0; font-size:12px; min-height:44px; padding:9px; font-weight:600; overflow-wrap:anywhere; }
+.product-share__panel button:hover,.product-share__panel a:hover { background:#efe2d1; }
+.product-share__panel input { min-width:0; width:100%; border:1px solid var(--line); background:white; padding:8px; }
+.product-share__status { font-size:12px; line-height:1.4; margin:0; color:#68564d; }
+.product-share__status:empty { display:none; }
+.product-card--linked { outline:3px solid #9d5a3b; outline-offset:3px; }
+@keyframes share-appear { from {opacity:0;transform:translateY(-4px)} to {opacity:1;transform:none} }
+@media(prefers-reduced-motion:reduce){.product-share__panel{animation:none}.product-share summary{transition:none}}
