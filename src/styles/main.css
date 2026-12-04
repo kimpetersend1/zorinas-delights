@@ -158,6 +158,7 @@ button { cursor: pointer; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #9b6a49; }
 .collection__status-divider { color: #b8a48d; }
 .gallery-loading { padding: 55px 15px; color: #756355; }
+.gallery-loading a { text-decoration: underline; text-underline-offset: 3px; }
 .noscript-message { background: #fff; padding: 20px; }
 
 /* How it works */

@@ -1,3 +1,12 @@
+## V2.3 SEO verification — 2026-12-04
+
+- Baseline V2.2 archive: 42/42 Node tests passed before modification. Updated suite: 46/46 passing (42 existing regressions plus four SEO tests); the existing postbuild fixture was extended to copy the SEO helper and existing business data.
+- Source assertions verify unique title/description for 11 pages, static crawlable links, same product routes, original favicon plus square PNG fallback, lazy-loaded gallery, no unsupported Product offers/reviews/ratings, and valid JSON-LD serialization.
+- Actual `scripts/postbuild.mjs` was executed twice in isolated test directories containing copies of the source HTML (not a compiled Vite bundle). Verified 11 absolute sitemap URLs, matching canonical and social URLs, one JSON-LD block per page, no duplicate canonical tags, branding exclusion and unchanged form markup. Source `branding/index.html` still declares noindex, follow.
+- Offline Chromium source harness at 375px and 1440px used the existing source markup/CSS and source JS transformed into an in-memory wrapper with local assets embedded, remote fonts omitted, sharing origin mocked and Netlify delivery disabled. Confirmed ten cards, roti filter, garlic/chilli two-pack estimate R200, enhanced testimonials, product page title, local copy, share disclosure and no horizontal overflow or script errors. Also confirmed ten static product links without JavaScript. Prior 3.9s animation regression tests pass; full normal-motion performance was not remeasured.
+- `npm ci` failed with EAI_AGAIN (registry.npmjs.org unavailable); actual Vite dev server and build cannot be verified here. Local HTTP navigation is blocked by browser policy. The public sitemap could not be independently retrieved here, but the user previously reported successful Search Console retrieval. Real Search Console indexing, rich-result eligibility, PageSpeed/Core Web Vitals and live Netlify submission must be checked after deployment. No actual external submission or indexing request made.
+- No Google verification token was present in the source archive. Preserve the existing verification method/file from the deployed repository. No new dependencies or unrelated files changed.
+
 ## Share a Delight — 2026-11-27
 
 - Baseline: 36/36 existing automated tests passed on the latest complete Marquee ZIP. After changes, 42/42 tests passed (six new tests); new and edited JavaScript files passed syntax checks.

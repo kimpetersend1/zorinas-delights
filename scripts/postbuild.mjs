@@ -2,6 +2,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { products } from '../src/data/products.js';
 import { escapeHtml, pathFor } from './generate-product-pages.mjs';
+import { schemaFor, serializeSchema } from './seo.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const candidate = process.env.SITE_URL || process.env.URL || process.env.VITE_SITE_URL || '';
@@ -20,9 +21,12 @@ if (siteUrl) {
     const file = new URL(`${path.slice(1)}index.html`, dist);
     let html = await readFile(file, 'utf8');
     const url = escapeHtml(siteUrl + path);
-    const tags = `    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n`;
+    const product = products.find(p => pathFor(p) === path) ?? null;
+    const tags = `<!-- SEO:production:start -->\n    <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <script type="application/ld+json" id="zd-seo">${serializeSchema(schemaFor(siteUrl, product))}</script>\n    <!-- SEO:production:end -->\n`;
+    html = html.replace(/<!-- SEO:production:start -->[\s\S]*?<!-- SEO:production:end -->\n?/g, '');
+    html = html.replace(/<link rel="canonical"[^>]*>\s*|<meta property="og:url"[^>]*>\s*/g, '');
     html = html.replace('<title>', tags + '    <title>');
-    html = html.replace(/content="(\/(?:og\/[^"/]+\.jpg|social-preview\.jpg))"/g, (_, image) => `content="${escapeHtml(siteUrl + image)}"`);
+    html = html.replace(/content="(?:https:\/\/[^"/]+)?(\/(?:og\/[^"/]+\.jpg|social-preview\.jpg))"/g, (_, image) => `content="${escapeHtml(siteUrl + image)}"`);
     await writeFile(file, html);
   }
   console.log(`Created sitemap and canonical URLs for ${pages.length} pages on ${siteUrl}`);

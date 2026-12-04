@@ -72,7 +72,7 @@ test('production postbuild emits eleven absolute sitemap URLs and product-specif
   try {
     mkdirSync(join(temp,'scripts'),{recursive:true});mkdirSync(join(temp,'src/data'),{recursive:true});mkdirSync(join(temp,'dist'),{recursive:true});
     writeFileSync(join(temp,'package.json'),'{"type":"module"}');
-    for (const p of ['scripts/postbuild.mjs','scripts/generate-product-pages.mjs','src/data/products.js']) cpSync(new URL(`../${p}`,import.meta.url),join(temp,p));
+    for (const p of ['scripts/postbuild.mjs','scripts/generate-product-pages.mjs','scripts/seo.mjs','src/data/products.js','src/data/business.js']) cpSync(new URL(`../${p}`,import.meta.url),join(temp,p));
     writeFileSync(join(temp,'dist/index.html'),home);
     for(const p of products){mkdirSync(join(temp,'dist/products',p.id),{recursive:true});writeFileSync(join(temp,'dist/products',p.id,'index.html'),renderProductPage(p));}
     execFileSync(process.execPath,[join(temp,'scripts/postbuild.mjs')],{env:{...process.env,SITE_URL:origin}});

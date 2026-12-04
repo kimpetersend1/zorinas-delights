@@ -1,3 +1,12 @@
+## 2026-12-04 — V2.3 Google Search & Local SEO
+
+- Updated homepage and ten product-page titles, descriptions, product descriptions and local copy without changing the approved visual layout.
+- Added static product link fallback and removed the public business-story placeholder.
+- Added production JSON-LD (business/site/catalogue/page and breadcrumbs), with no unsupported offers, ratings, availability or address claims. Deferred Google Product rich-result markup.
+- Kept the existing 11-URL sitemap and robots.txt generation; canonical and social URLs stay consistent and the metadata block can be safely regenerated.
+- Added a 96px PNG favicon and homepage OG image metadata; lazy-loaded the below-fold catalogue images while preserving the hero's high fetch priority.
+- Preserved order form markup, ordering scripts, loader, testimonials, product links, brand library, configuration, pricing and assets. Added SEO guide and automated checks.
+
 ## 2026-11-27 — Share a Delight (enhanced)
 
 - Added unique static pages for all ten existing product ranges and native/WhatsApp/copy sharing controls.
