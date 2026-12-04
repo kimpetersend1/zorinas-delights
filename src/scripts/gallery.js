@@ -24,7 +24,8 @@ function cardFor(product, index) {
   image.alt = product.alt;
   image.width = product.imageWidth;
   image.height = product.imageHeight;
-  image.loading = index < 2 ? 'eager' : 'lazy';
+  // The catalogue sits below the hero and about sections; let the hero load first.
+  image.loading = 'lazy';
   image.decoding = 'async';
   const badgeText = product.category === 'frozen' ? 'Frozen · 100 pieces'
     : product.category === 'rotis' ? 'Pre-fried · Pack of 10'

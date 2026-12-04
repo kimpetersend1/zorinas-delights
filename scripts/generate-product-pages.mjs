@@ -2,17 +2,16 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { products, minPrice, formatPrice, packDescription } from '../src/data/products.js';
+import { business } from '../src/data/business.js';
+import { productTitle, productCopy, productDescription } from './seo.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 export const pathFor = p => `/products/${p.id}/`;
-export function descriptionFor(p) {
-  const price = minPrice(p);
-  return `${p.description} ${price === null ? 'Price and pack size on request.' : `${p.variants?.length ? 'From ' : ''}${formatPrice(price)} per ${packDescription(p)} (advertised; confirm with seller).`} Enquire with Zorina’s Delights.`;
-}
+export const descriptionFor = productDescription;
 export function renderProductPage(p) {
   const e = escapeHtml;
-  const title = `${p.name} | Zorina's Delights`;
+  const title = productTitle(p);
   const description = descriptionFor(p);
   const price = minPrice(p);
   const label = price === null ? 'Price on request' : `${p.variants?.length ? 'From ' : ''}${formatPrice(price)}`;
@@ -44,6 +43,7 @@ export function renderProductPage(p) {
 <meta name="twitter:image" content="/og/${p.id}.jpg" />
 <meta name="twitter:image:alt" content="${e(p.name)} — Zorina's Delights product preview" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet" />
@@ -58,8 +58,8 @@ export function renderProductPage(p) {
 <main class="container detail-main" id="main">
 <nav class="detail-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#collection">Collection</a><span aria-hidden="true">/</span><span aria-current="page">${e(p.name)}</span></nav>
 <div class="detail-grid"><figure class="detail-image"><div class="detail-image__frame"><img src="${e(p.image)}" alt="${e(p.alt)}" width="${p.imageWidth}" height="${p.imageHeight}" fetchpriority="high" /></div><figcaption>${e(p.imageNote)}</figcaption></figure>
-<div class="detail-copy"><p class="eyebrow"><span class="eyebrow__line"></span>${e(p.kicker)}</p><h1 class="detail-title">${e(p.name)}</h1><p class="detail-lead">${e(p.description)}</p><div class="detail-price"><strong>${e(label)}</strong><small>${e(p.packSize ? `Advertised per ${packDescription(p)} · verify price` : 'Price and selling pack size to confirm')}</small></div>${variants}
-<div class="detail-actions"><a class="button button--dark" href="${enquire}">Enquire now <span aria-hidden="true">↗</span></a><div data-share-product="${e(p.id)}"></div></div><p class="detail-note">Enquiries are not confirmed orders or payments. Zorina will confirm availability, current pricing and collection arrangements. All products are Halaal.</p><a class="text-link" href="/?product=${e(p.id)}">Find in the collection ↗</a></div></div>
+<div class="detail-copy"><p class="eyebrow"><span class="eyebrow__line"></span>${e(p.kicker)}</p><h1 class="detail-title">${e(p.name)}</h1><p class="detail-lead">${e(productCopy(p))}</p><div class="detail-price"><strong>${e(label)}</strong><small>${e(p.packSize ? `Advertised per ${packDescription(p)} · verify price` : 'Price and selling pack size to confirm')}</small></div>${variants}
+<div class="detail-actions"><a class="button button--dark" href="${enquire}">Enquire now <span aria-hidden="true">↗</span></a><div data-share-product="${e(p.id)}"></div></div><p class="detail-note">Enquiries are not confirmed orders or payments. Zorina will confirm availability, current pricing and collection arrangements in ${e(business.collectionArea)}. All products are Halaal.</p><a class="text-link" href="/?product=${e(p.id)}">Find in the collection ↗</a></div></div>
 <section class="detail-more" aria-labelledby="more-title"><h2 id="more-title">More to share.</h2><div class="detail-more__grid">${more.map(x=>`<a href="${pathFor(x)}">${e(x.name)} ↗</a>`).join('')}</div></section>
 </main><footer class="detail-footer"><div class="container">Zorina's Delights · The Sweet Atelier · <a href="/#collection">Explore all delights ↗</a></div></footer>
 </body></html>\n`;

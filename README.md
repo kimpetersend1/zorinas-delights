@@ -1,3 +1,7 @@
+## V2.3 — Google Search & Local SEO (2026-12-04)
+
+See [SEO_GUIDE.md](SEO_GUIDE.md) for the full SEO implementation, deployment checklist, Search Console and performance verification. This release preserves all V2.2 URLs, the sitemap, product sharing, testimonials, Netlify Forms, and the 3.9-second intro. Titles, descriptions and local copy now reference the advertised Bonnie Brae collection area. Production postbuild adds Organization, WebSite, WebPage, ItemList and breadcrumb JSON-LD. Product rich-result offers/ratings are deferred until the owner confirms details. No dependencies have changed. **Keep any existing Google ownership verification file or meta tag from your currently deployed repo; no verification token was found in the V2.2 archive.**
+
 ## Share a Delight — enhanced product sharing (2026-11-27)
 
 All ten catalogue ranges now have individual, static, shareable pages at `/products/<product-id>/`. Their page descriptions, variants, advertised prices, pack sizes, and image paths come from the existing `src/data/products.js`. No new stock, prices, or customer reviews were invented. `scripts/generate-product-pages.mjs` regenerates these pages when Vite starts or builds; restart the dev server after editing the catalogue to refresh the static pages (or run `node scripts/generate-product-pages.mjs`).
